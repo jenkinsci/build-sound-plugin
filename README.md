@@ -5,7 +5,7 @@ started has finished. You keep a Jenkins tab open, switch to other work, and hea
 another for a failed or unstable build. Only the person who started the build is told, and nothing is
 configured by an administrator.
 
-**Status:** pre-release. The server side is covered by automated tests. The browser script has no automated
+**Status:** first release. The server side is covered by automated tests. The browser script has no automated
 tests; it was checked by hand in Chrome and Safari on a local Jenkins (see "Tested browsers" below and
 [docs/manual-checklist.md](docs/manual-checklist.md)). It has not been checked in Firefox or on a production Jenkins yet.
 
@@ -102,8 +102,8 @@ function only), job display names, a page that is not a secure context, and a br
 
 ## Upgrade and uninstall
 
-The script, worker and sound URLs carry a short code derived from the plugin version, so after an upgrade the browser should fetch the new
-files instead of old cached ones (not yet verified in browsers). Events in memory are lost when Jenkins restarts.
+The script, worker and sound files are loaded through Jenkins's own resource URL, which changes every time Jenkins
+starts, so the browser does not keep old copies after an upgrade or restart. Events in memory are lost when Jenkins restarts.
 Saved on/off choices live only in the browser and are not removed by uninstalling the plugin. They are harmless
 and can be cleared with the browser's site data. Whether a restart is needed to install, upgrade or remove the
 plugin has not been checked.
